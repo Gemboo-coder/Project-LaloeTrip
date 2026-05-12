@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LaloeTrip — Explore Lombok Like Never Before</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#1B8FD4;
+  --gold:#F5A623;
+  --dark:#0A1628;
+  --navy:#0F2040;
+  --cream:#FBF7F0;
+  --sand:#EDE0C8;
+  --green:#1B6040;
+  --white:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;color:var(--dark);background:var(--cream);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;transition:all .4s}
+nav.scrolled{background:rgba(10,22,40,.95);backdrop-filter:blur(12px);box-shadow:0 2px 30px rgba(0,0,0,.3)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo img{height:52px;object-fit:contain}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:.04em;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--dark)!important;padding:.5rem 1.4rem;border-radius:50px;font-weight:600!important;transition:transform .3s,box-shadow .3s!important}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,166,35,.4)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:2px;background:#fff;transition:.3s}
+
+/* ── HERO ── */
+.hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#0a1628 0%,#0f2d52 40%,#1a5f7a 70%,#0d3b55 100%)}
+.hero-pattern{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Ccircle cx='30' cy='30' r='1.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-wave{position:absolute;bottom:0;left:0;right:0}
+.hero-wave svg{display:block;width:100%}
+.hero-content{position:relative;z-index:2;padding:0 1.5rem}
+.hero-badge{display:inline-block;background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.4);color:var(--gold);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1.2rem;border-radius:50px;margin-bottom:1.5rem;animation:fadeUp .8s .2s both}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,5rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:1.2rem;animation:fadeUp .8s .4s both}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,.75);max-width:540px;margin:0 auto 2.5rem;line-height:1.7;animation:fadeUp .8s .6s both}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .8s both}
+.btn-primary{background:var(--gold);color:var(--dark);padding:.85rem 2.2rem;border-radius:50px;font-weight:600;font-size:1rem;text-decoration:none;transition:transform .3s,box-shadow .3s;box-shadow:0 4px 20px rgba(245,166,35,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(245,166,35,.45)}
+.btn-outline{background:transparent;color:#fff;padding:.85rem 2.2rem;border-radius:50px;font-weight:500;font-size:1rem;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);transition:all .3s}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* ── STATS ── */
+.stats-bar{background:var(--dark);padding:2rem 5%}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:1rem}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:.82rem;color:rgba(255,255,255,.55);font-weight:400;letter-spacing:.05em;margin-top:.2rem}
+
+/* ── SECTION COMMONS ── */
+section{padding:6rem 5%}
+.section-tag{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:.8rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;line-height:1.2;color:var(--dark);margin-bottom:1rem}
+.section-sub{color:#5a6b7e;font-size:1rem;line-height:1.7;max-width:560px}
+.section-header{margin-bottom:3.5rem}
+
+/* ── ABOUT ── */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-visual{position:relative}
+.about-img-main{width:100%;height:420px;border-radius:20px;object-fit:cover;background:linear-gradient(135deg,#1B6040,#1B8FD4);display:flex;align-items:center;justify-content:center}
+.about-img-accent{position:absolute;bottom:-30px;right:-30px;width:200px;height:200px;border-radius:16px;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(245,166,35,.3)}
+.about-img-accent .accent-text{font-family:'Playfair Display',serif;color:var(--dark);text-align:center;font-weight:700}
+.about-img-accent .accent-num{font-size:2.8rem;line-height:1;display:block}
+.about-img-accent .accent-sub{font-size:.75rem;font-weight:600;letter-spacing:.06em;opacity:.75}
+.about-features{margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem}
+.feat-item{display:flex;gap:1rem;align-items:flex-start}
+.feat-icon{width:44px;height:44px;min-width:44px;background:rgba(27,143,212,.08);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.feat-title{font-weight:600;font-size:.95rem;color:var(--dark);margin-bottom:.2rem}
+.feat-desc{font-size:.87rem;color:#6a7d90;line-height:1.5}
+
+/* ── PACKAGES ── */
+.packages{background:var(--cream)}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.pkg-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06);transition:transform .4s,box-shadow .4s}
+.pkg-card:hover{transform:translateY(-8px);box-shadow:0 16px 50px rgba(0,0,0,.12)}
+.pkg-card.featured{border:2px solid var(--gold);position:relative}
+.pkg-badge{position:absolute;top:1.2rem;right:1.2rem;background:var(--gold);color:var(--dark);font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:.3rem .9rem;border-radius:50px}
+.pkg-header{padding:2rem 1.8rem 1.5rem;background:linear-gradient(135deg,var(--dark),var(--navy))}
+.pkg-icon{font-size:2rem;margin-bottom:.8rem}
+.pkg-name{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;font-weight:600;margin-bottom:.3rem}
+.pkg-duration{font-size:.82rem;color:rgba(255,255,255,.6);letter-spacing:.06em}
+.pkg-price{padding:1.2rem 1.8rem;border-bottom:1px solid rgba(0,0,0,.06)}
+.pkg-price-from{font-size:.78rem;color:#9aacbc;margin-bottom:.2rem}
+.pkg-price-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--dark)}
+.pkg-price-unit{font-size:.8rem;color:#9aacbc;margin-left:.2rem}
+.pkg-features{padding:1.5rem 1.8rem;list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.pkg-features li{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:#4e6070}
+.pkg-features li::before{content:"✓";color:var(--green);font-weight:700;font-size:.9rem;min-width:16px}
+.pkg-cta{padding:0 1.8rem 1.8rem}
+.pkg-cta a{display:block;text-align:center;background:var(--blue);color:#fff;padding:.8rem;border-radius:12px;font-weight:600;font-size:.9rem;text-decoration:none;transition:background .3s}
+.pkg-cta a:hover{background:var(--dark)}
+.pkg-card.featured .pkg-cta a{background:var(--gold);color:var(--dark)}
+.pkg-card.featured .pkg-cta a:hover{background:#d4890e}
+
+/* ── TRIP TYPES ── */
+.trip-types{background:#fff}
+.types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.type-card{background:var(--cream);border-radius:16px;padding:2rem;transition:all .4s;cursor:pointer;border:1.5px solid transparent}
+.type-card:hover{background:var(--dark);border-color:var(--dark);transform:translateY(-4px)}
+.type-card:hover .type-name{color:#fff}
+.type-card:hover .type-desc{color:rgba(255,255,255,.65)}
+.type-card:hover .type-icon-wrap{background:rgba(255,255,255,.1)}
+.type-icon-wrap{width:56px;height:56px;background:rgba(27,143,212,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.2rem;transition:background .4s}
+.type-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:var(--dark);margin-bottom:.5rem;transition:color .4s}
+.type-desc{font-size:.85rem;color:#6a7d90;line-height:1.6;transition:color .4s}
+
+/* ── GALLERY ── */
+.gallery{background:var(--dark);padding:6rem 5%}
+.gallery .section-tag{color:var(--gold)}
+.gallery .section-title{color:#fff}
+.gallery .section-sub{color:rgba(255,255,255,.6)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:1rem}
+.gallery-item{border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--navy),#1a5f7a);display:flex;align-items:center;justify-content:center;font-size:3rem;min-height:180px;transition:transform .4s}
+.gallery-item:hover{transform:scale(1.03)}
+.gallery-item.tall{grid-row:span 2;min-height:380px}
+.gallery-item.wide{grid-column:span 2}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--cream)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{background:#fff;border-radius:16px;padding:2rem;box-shadow:0 2px 20px rgba(0,0,0,.05)}
+.testi-stars{color:var(--gold);font-size:1rem;margin-bottom:1rem;letter-spacing:.1em}
+.testi-text{font-size:.9rem;color:#4e6070;line-height:1.7;margin-bottom:1.2rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.8rem}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.9rem}
+.testi-name{font-weight:600;font-size:.9rem;color:var(--dark)}
+.testi-trip{font-size:.78rem;color:#9aacbc}
+
+/* ── BLOG ── */
+.blog{background:#fff}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.blog-card{border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.06);transition:transform .4s}
+.blog-card:hover{transform:translateY(-6px)}
+.blog-img{height:180px;background:linear-gradient(135deg,#1B6040,#1B8FD4);display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.blog-body{padding:1.5rem}
+.blog-cat{font-size:.72rem;font-weight:600;letter-spacing:.1em;color:var(--blue);margin-bottom:.6rem;text-transform:uppercase}
+.blog-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--dark);margin-bottom:.7rem;line-height:1.4}
+.blog-meta{font-size:.8rem;color:#9aacbc;display:flex;align-items:center;gap:.5rem}
+.blog-read{display:inline-block;margin-top:1rem;color:var(--blue);font-size:.85rem;font-weight:600;text-decoration:none}
+
+/* ── CTA SECTION ── */
+.cta-section{background:linear-gradient(135deg,var(--dark) 0%,var(--navy) 50%,#1a5f7a 100%);padding:6rem 5%;text-align:center}
+.cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:#fff;margin-bottom:1rem}
+.cta-section p{color:rgba(255,255,255,.7);font-size:1.05rem;max-width:500px;margin:0 auto 2.5rem;line-height:1.7}
+.btn-wa{display:inline-flex;align-items:center;gap:.7rem;background:#25D366;color:#fff;padding:1rem 2.4rem;border-radius:50px;font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 6px 24px rgba(37,211,102,.35);transition:transform .3s,box-shadow .3s}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(37,211,102,.45)}
+.btn-wa svg{width:22px;height:22px;fill:#fff}
+
+/* ── CONTACT ── */
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.contact-icon{width:46px;height:46px;min-width:46px;background:var(--dark);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.contact-label{font-size:.78rem;color:#9aacbc;font-weight:500;margin-bottom:.2rem;letter-spacing:.05em}
+.contact-val{font-weight:500;color:var(--dark);font-size:.95rem}
+.map-placeholder{height:320px;background:linear-gradient(135deg,#cde,#bde);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:#e8f0fe;overflow:hidden}
+.map-placeholder iframe{width:100%;height:100%;border:none;border-radius:16px}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.7);padding:4rem 5% 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo img{height:48px;margin-bottom:1rem}
+.footer-brand p{font-size:.88rem;line-height:1.7;max-width:280px}
+.footer-title{font-family:'Playfair Display',serif;font-size:1rem;color:#fff;font-weight:600;margin-bottom:1.2rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.88rem;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.82rem}
+.social-links{display:flex;gap:.8rem}
+.social-link{width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;color:rgba(255,255,255,.7);transition:all .3s}
+.social-link:hover{background:var(--gold);color:var(--dark)}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:999;background:#25D366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.4);text-decoration:none;animation:pulse 2.5s infinite}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4)}50%{box-shadow:0 6px 40px rgba(37,211,102,.65)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── LANG TOGGLE ── */
+.lang-toggle{display:flex;gap:.3rem}
+.lang-btn{background:transparent;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7);padding:.25rem .65rem;border-radius:4px;font-size:.8rem;cursor:pointer;transition:all .3s;font-family:'Outfit',sans-serif}
+.lang-btn.active,.lang-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .pkg-grid,.types-grid,.testi-grid,.blog-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:2fr 2fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  nav{padding:0 1.2rem}
+  .nav-links{display:none;position:absolute;top:80px;left:0;right:0;background:rgba(10,22,40,.98);flex-direction:column;padding:1.5rem;gap:1.2rem}
+  .nav-links.open{display:flex}
+  .burger{display:flex}
+  section{padding:4rem 5%}
+  .pkg-grid,.types-grid,.testi-grid,.blog-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item.wide{grid-column:span 1}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo"><img id="nav-logo" src="gambar/logo.png" alt="LaloeTrip"/></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Tentang Kami</a></li>
+      <li><a href="#packages">Paket Trip</a></li>
+      <li><a href="#types">Jenis Trip</a></li>
+      <li><a href="#gallery">Galeri</a></li>
+      <li><a href="#testimonials">Testimoni</a></li>
+      <li><a href="#contact">Kontak</a></li>
+      <li><a href="https://wa.me/6282xxxxxxxx" class="nav-cta" target="_blank">Booking Sekarang</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('id')">ID</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-id="badge">✦ Explore Lombok</div>
+    <h1 data-id="h1">Rasakan Keajaiban<br/><em>Lombok Bersama Kami</em></h1>
+    <p class="hero-sub" data-id="hsub">Affordable healing trip dengan pengalaman lokal yang autentik, konten estetik, dan kenangan yang tak terlupakan.</p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary" data-id="btn1">Lihat Paket Trip</a>
+      <a href="#about" class="btn-outline" data-id="btn2">Tentang LaloeTrip</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F5EFE0"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid reveal">
+    <div><div class="stat-num">50+</div><div class="stat-label">DESTINASI</div></div>
+    <div><div class="stat-num">500+</div><div class="stat-label">TRAVELER PUAS</div></div>
+    <div><div class="stat-num">3</div><div class="stat-label">PAKET PILIHAN</div></div>
+    <div><div class="stat-num">4.9★</div><div class="stat-label">RATA-RATA RATING</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-main">
+        <div style="text-align:center;color:rgba(255,255,255,.5)">
+          <div style="font-size:5rem">🏝️</div>
+          <div style="font-size:.9rem;margin-top:.5rem;font-weight:500">Foto Destinasi Lombok</div>
+        </div>
+      </div>
+      <div class="about-img-accent">
+        <div class="accent-text">
+          <span class="accent-num">4.9</span>
+          <span class="accent-sub">★ RATING CUSTOMER</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="padding-bottom:30px">
+      <span class="section-tag" data-id="about-tag">Tentang Kami</span>
+      <h2 class="section-title" data-id="about-h">Pengalaman Lokal yang<br/>Tak Terlupakan</h2>
+      <p class="section-sub" data-id="about-p">LaloeTrip hadir untuk menjawab kebutuhan wisatawan yang ingin menjelajahi keindahan Lombok dengan cara yang affordable, estetik, dan autentik. Kami percaya bahwa setiap perjalanan adalah kisah yang berharga.</p>
+      <div class="about-features">
+        <div class="feat-item">
+          <div class="feat-icon">🎯</div>
+          <div>
+            <div class="feat-title" data-id="f1t">Affordable Healing Trip</div>
+            <div class="feat-desc" data-id="f1d">Harga terjangkau tanpa mengorbankan kenyamanan dan kualitas pengalaman perjalanan Anda.</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📸</div>
+          <div>
+            <div class="feat-title" data-id="f2t">Konten Aesthetic</div>
+            <div class="feat-desc" data-id="f2d">Setiap destinasi dipilih dengan cermat untuk menciptakan momen foto yang memukau dan kenangan visual yang indah.</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🤝</div>
+          <div>
+            <div class="feat-title" data-id="f3t">Pengalaman Lokal Autentik</div>
+            <div class="feat-desc" data-id="f3d">Dipandu oleh warga lokal yang berpengalaman untuk menemukan sisi terbaik Lombok yang tersembunyi.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="section-header reveal">
+    <span class="section-tag" data-id="pkg-tag">Paket Wisata</span>
+    <h2 class="section-title" data-id="pkg-h">Pilih Paket<br/>Perjalanan Anda</h2>
+    <p class="section-sub" data-id="pkg-p">Dari fullday trip hingga pengalaman multi-hari, kami menyiapkan paket yang sesuai dengan waktu dan budget Anda.</p>
+  </div>
+  <div class="pkg-grid">
+
+    <div class="pkg-card reveal">
+      <div class="pkg-header">
+        <div class="pkg-icon">🌅</div>
+        <div class="pkg-name" data-id="p1n">Paket Fullday</div>
+        <div class="pkg-duration" data-id="p1d">1 Hari Penuh • Pagi – Malam</div>
+      </div>
+      <div class="pkg-price">
+        <div class="pkg-price-from" data-id="p1pf">Mulai dari</div>
+        <span class="pkg-price-num">Rp 250.000</span><span class="pkg-price-unit">/pax</span>
+      </div>
+      <ul class="pkg-features">
+        <li data-id="p1f1">Guide lokal berpengalaman</li>
+        <li data-id="p1f2">Transport antar jemput</li>
+        <li data-id="p1f3">1x makan siang</li>
+        <li data-id="p1f4">Dokumentasi foto</li>
+        <li data-id="p1f5">E-ticket / voucher otomatis</li>
+      </ul>
+      <div class="pkg-cta"><a href="https://wa.me/6282xxxxxxxx" target="_blank" data-id="p1cta">Book Sekarang</a></div>
+    </div>
+
+    <div class="pkg-card featured reveal">
+      <div class="pkg-badge" data-id="pbest">TERPOPULER</div>
+      <div class="pkg-header">
+        <div class="pkg-icon">🏖️</div>
+        <div class="pkg-name" data-id="p2n">Paket 3D2N</div>
+        <div class="pkg-duration" data-id="p2d">3 Hari 2 Malam • Lombok Explore</div>
+      </div>
+      <div class="pkg-price">
+        <div class="pkg-price-from" data-id="p2pf">Mulai dari</div>
+        <span class="pkg-price-num">Rp 750.000</span><span class="pkg-price-unit">/pax</span>
+      </div>
+      <ul class="pkg-features">
+        <li data-id="p2f1">2 malam akomodasi</li>
+        <li data-id="p2f2">Guide lokal berpengalaman</li>
+        <li data-id="p2f3">Transport & antar jemput</li>
+        <li data-id="p2f4">6x makan (3 pagi, 3 siang)</li>
+        <li data-id="p2f5">Itinerary lengkap & fleksibel</li>
+        <li data-id="p2f6">E-ticket & dokumentasi</li>
+      </ul>
+      <div class="pkg-cta"><a href="https://wa.me/6282xxxxxxxx" target="_blank" data-id="p2cta">Book Sekarang</a></div>
+    </div>
+
+    <div class="pkg-card reveal">
+      <div class="pkg-header">
+        <div class="pkg-icon">⛰️</div>
+        <div class="pkg-name" data-id="p3n">Paket 4D3N</div>
+        <div class="pkg-duration" data-id="p3d">4 Hari 3 Malam • Ultimate Lombok</div>
+      </div>
+      <div class="pkg-price">
+        <div class="pkg-price-from" data-id="p3pf">Mulai dari</div>
+        <span class="pkg-price-num">Rp 1.200.000</span><span class="pkg-price-unit">/pax</span>
+      </div>
+      <ul class="pkg-features">
+        <li data-id="p3f1">3 malam akomodasi premium</li>
+        <li data-id="p3f2">Guide lokal & koordinator trip</li>
+        <li data-id="p3f3">Transport full coverage</li>
+        <li data-id="p3f4">9x makan + 1x dinner spesial</li>
+        <li data-id="p3f5">Aktivitas lengkap & eksklusif</li>
+        <li data-id="p3f6">E-ticket, dokumentasi & suvenir</li>
+      </ul>
+      <div class="pkg-cta"><a href="https://wa.me/6282xxxxxxxx" target="_blank" data-id="p3cta">Book Sekarang</a></div>
+    </div>
+
+  </div>
+  <div style="margin-top:2rem;padding:1.5rem;background:rgba(27,143,212,.08);border-radius:14px;border-left:4px solid var(--blue)" class="reveal">
+    <p style="font-size:.88rem;color:#4e6070"><strong style="color:var(--dark)">💡 Info Pembayaran:</strong> Sistem DP — bayar sebagian untuk konfirmasi booking. Sisa pelunasan sebelum keberangkatan. Pembatalan: DP tidak dapat dikembalikan. Harga dikondisikan berdasarkan jumlah peserta.</p>
+  </div>
+</section>
+
+<!-- TRIP TYPES -->
+<section class="trip-types" id="types">
+  <div class="section-header reveal">
+    <span class="section-tag" data-id="type-tag">Jenis Perjalanan</span>
+    <h2 class="section-title" data-id="type-h">Apa yang Ingin<br/>Anda Jelajahi?</h2>
+    <p class="section-sub" data-id="type-p">Kami menawarkan berbagai jenis trip yang bisa disesuaikan dengan minat dan gaya perjalanan Anda.</p>
+  </div>
+  <div class="types-grid">
+    <div class="type-card reveal">
+      <div class="type-icon-wrap">🚶</div>
+      <div class="type-name" data-id="t1n">Open Trip</div>
+      <div class="type-desc" data-id="t1d">Bergabung dengan peserta lain dalam satu group trip yang seru. Cocok untuk solo traveler yang ingin bertemu teman baru.</div>
+    </div>
+    <div class="type-card reveal">
+      <div class="type-icon-wrap">👑</div>
+      <div class="type-name" data-id="t2n">Private Trip</div>
+      <div class="type-desc" data-id="t2d">Nikmati perjalanan eksklusif hanya bersama kelompok Anda. Itinerary bisa dikustomisasi sepenuhnya sesuai keinginan.</div>
+    </div>
+    <div class="type-card reveal">
+      <div class="type-icon-wrap">🏔️</div>
+      <div class="type-name" data-id="t3n">Trekking & Hiking</div>
+      <div class="type-desc" data-id="t3d">Jelajahi keindahan alam Lombok melalui jalur trekking menantang dengan pemandangan yang memukau.</div>
+    </div>
+    <div class="type-card reveal">
+      <div class="type-icon-wrap">🤿</div>
+      <div class="type-name" data-id="t4n">Island Hopping</div>
+      <div class="type-desc" data-id="t4d">Hop between Lombok's stunning islands — Gili Trawangan, Gili Air, dan pantai-pantai tersembunyi lainnya.</div>
+    </div>
+    <div class="type-card reveal">
+      <div class="type-icon-wrap">🏙️</div>
+      <div class="type-name" data-id="t5n">City Tour</div>
+      <div class="type-desc" data-id="t5d">Eksplorasi keindahan kota Mataram, kuliner lokal, pasar tradisional, dan destinasi ikonik di dalam kota.</div>
+    </div>
+    <div class="type-card reveal">
+      <div class="type-icon-wrap">🎭</div>
+      <div class="type-name" data-id="t6n">Tour Budaya & Camping</div>
+      <div class="type-desc" data-id="t6d">Selami kekayaan budaya Sasak Lombok dan rasakan petualangan camping di alam terbuka yang menakjubkan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-header reveal">
+    <span class="section-tag" data-id="gal-tag">Galeri</span>
+    <h2 class="section-title" data-id="gal-h">Keindahan Lombok<br/>Menanti Anda</h2>
+    <p class="section-sub" data-id="gal-p">Setiap sudut Lombok menyimpan keajaiban. Berikut sekilas momen perjalanan bersama LaloeTrip.</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item tall" style="background:linear-gradient(160deg,#0a3d5c,#1a8fd4)">🌊</div>
+    <div class="gallery-item" style="background:linear-gradient(160deg,#1b6040,#2d9468)">🌿</div>
+    <div class="gallery-item" style="background:linear-gradient(160deg,#5c3d0a,#d47f1a)">🏔️</div>
+    <div class="gallery-item wide" style="background:linear-gradient(160deg,#1a3a6b,#2e6ab5)">🏖️</div>
+    <div class="gallery-item" style="background:linear-gradient(160deg,#3d0a1b,#d41a4a)">🌅</div>
+    <div class="gallery-item" style="background:linear-gradient(160deg,#2d1a5c,#7a1ab5)">🤿</div>
+  </div>
+  <div style="text-align:center;margin-top:2rem" class="reveal">
+    <p style="color:rgba(255,255,255,.5);font-size:.85rem">📸 Tambahkan foto dokumentasi trip Anda di sini untuk tampilan yang lebih memukau</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header reveal">
+    <span class="section-tag" data-id="testi-tag">Testimoni</span>
+    <h2 class="section-title" data-id="testi-h">Kata Mereka yang<br/>Sudah Merasakan</h2>
+    <p class="section-sub" data-id="testi-p">Testimoni hanya dari customer terverifikasi yang telah menyelesaikan trip bersama LaloeTrip.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text" data-id="ts1t">"Trip Island Hopping bareng LaloeTrip beneran unforgettable! Guide-nya super friendly dan tahu spot-spot bagus yang jarang diketahui orang. Pasti balik lagi!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div><div class="testi-name">Sari Rahayu</div><div class="testi-trip">Island Hopping • 3D2N</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text" data-id="ts2t">"Harganya sangat terjangkau tapi kualitasnya premium banget. Akomodasi nyaman, makan enak, dan itinerary-nya pas. Recommended banget buat yang mau healing ke Lombok!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">DW</div>
+        <div><div class="testi-name">Dimas Wijaya</div><div class="testi-trip">Paket Fullday • City Tour</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text" data-id="ts3t">"Pertama kali solo trip dan langsung pilih LaloeTrip — keputusan terbaik! Open trip-nya bikin ketemu banyak orang seru. Konten foto yang dihasilkan juga aesthetic abis."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AN</div>
+        <div><div class="testi-name">Ayu Nurmala</div><div class="testi-trip">Open Trip • Trekking</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog" id="blog">
+  <div class="section-header reveal">
+    <span class="section-tag" data-id="blog-tag">Tips & Artikel</span>
+    <h2 class="section-title" data-id="blog-h">Panduan Wisata<br/>Lombok Terlengkap</h2>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card reveal">
+      <div class="blog-img">🏝️</div>
+      <div class="blog-body">
+        <div class="blog-cat">PANDUAN WISATA</div>
+        <div class="blog-title" data-id="b1t">10 Destinasi Terbaik di Lombok yang Wajib Dikunjungi 2026</div>
+        <div class="blog-meta">📅 1 Mei 2026 &nbsp;·&nbsp; 5 menit baca</div>
+        <a href="#" class="blog-read" data-id="b1r">Baca Selengkapnya →</a>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-img">🎒</div>
+      <div class="blog-body">
+        <div class="blog-cat">TIPS PERJALANAN</div>
+        <div class="blog-title" data-id="b2t">Tips Packing Efisien untuk Liburan ke Lombok ala Traveler Pro</div>
+        <div class="blog-meta">📅 25 Apr 2026 &nbsp;·&nbsp; 4 menit baca</div>
+        <a href="#" class="blog-read" data-id="b2r">Baca Selengkapnya →</a>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-img">🍜</div>
+      <div class="blog-body">
+        <div class="blog-cat">KULINER LOKAL</div>
+        <div class="blog-title" data-id="b3t">Wajib Coba! 7 Kuliner Khas Lombok yang Bikin Ketagihan</div>
+        <div class="blog-meta">📅 20 Apr 2026 &nbsp;·&nbsp; 3 menit baca</div>
+        <a href="#" class="blog-read" data-id="b3r">Baca Selengkapnya →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <h2 data-id="cta-h">Siap Mulai Petualangan<br/>Lombok Anda?</h2>
+    <p data-id="cta-p">Hubungi kami sekarang dan dapatkan rekomendasi paket trip terbaik sesuai kebutuhan dan budget Anda. Tim kami siap membantu 7 hari seminggu!</p>
+    <a href="https://wa.me/6282xxxxxxxx" target="_blank" class="btn-wa">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span data-id="cta-btn">Chat WhatsApp Sekarang</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header reveal">
+    <span class="section-tag" data-id="con-tag">Kontak Kami</span>
+    <h2 class="section-title" data-id="con-h">Temukan & Hubungi<br/>LaloeTrip</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">ALAMAT</div>
+          <div class="contact-val">Mataram, Nusa Tenggara Barat, Indonesia</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WHATSAPP</div>
+          <div class="contact-val">+62 82x-xxxx-xxxx</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <div>
+          <div class="contact-label">INSTAGRAM</div>
+          <div class="contact-val">@laloetrip</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">EMAIL</div>
+          <div class="contact-val">hello@laloetrip.com</div>
+        </div>
+      </div>
+      <div style="background:rgba(27,143,212,.06);border-radius:14px;padding:1.5rem;border-left:4px solid var(--blue)">
+        <p style="font-size:.87rem;color:#4e6070;line-height:1.6"><strong style="color:var(--dark)">Jam Operasional CS:</strong><br/>Senin – Minggu: 08.00 – 22.00 WITA<br/>Respons WhatsApp: Maks. 1 jam</p>
+      </div>
+    </div>
+    <div class="map-placeholder reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126760.90785895655!2d116.04919!3d-8.58333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dcdbfc93b59bb27%3A0x9b30c63f4d741ac5!2sMataram%2C%20Nusa%20Tenggara%20Bar.!5e0!3m2!1sen!2sid!4v1600000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        style="width:100%;height:320px;border:none;border-radius:16px">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><img src="gambar/logo.png" alt="LaloeTrip" style="height:48px;margin-bottom:1rem"/></div>
+      <p>Affordable healing trip dengan pengalaman lokal yang autentik. Jelajahi keindahan Lombok bersama LaloeTrip — momen terbaik untuk jiwa dan konten Anda.</p>
+      <div class="social-links" style="margin-top:1.2rem">
+        <a class="social-link" href="#" title="Instagram">📸</a>
+        <a class="social-link" href="#" title="TikTok">🎵</a>
+        <a class="social-link" href="#" title="Facebook">👤</a>
+        <a class="social-link" href="https://wa.me/6282xxxxxxxx" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Menu</div>
+      <ul class="footer-links">
+        <li><a href="#about">Tentang Kami</a></li>
+        <li><a href="#packages">Paket Trip</a></li>
+        <li><a href="#types">Jenis Trip</a></li>
+        <li><a href="#gallery">Galeri</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Informasi</div>
+      <ul class="footer-links">
+        <li><a href="#">Syarat & Ketentuan</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Kebijakan Refund</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Cara Booking</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LaloeTrip. Semua hak dilindungi.</span>
+    <span style="color:rgba(255,255,255,.35)">Made with ❤️ in Lombok</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/6282xxxxxxxx" class="wa-float" target="_blank" title="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60)
+})
+
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open')
+}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')))
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1})
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
+
+// LANGUAGE TRANSLATIONS
+const translations={
+  id:{
+    badge:'✦ Explore Lombok',h1:'Rasakan Keajaiban\nLombok Bersama Kami',hsub:'Affordable healing trip dengan pengalaman lokal yang autentik, konten estetik, dan kenangan yang tak terlupakan.',btn1:'Lihat Paket Trip',btn2:'Tentang LaloeTrip',
+    'about-tag':'Tentang Kami','about-h':'Pengalaman Lokal yang\nTak Terlupakan','about-p':'LaloeTrip hadir untuk menjawab kebutuhan wisatawan yang ingin menjelajahi keindahan Lombok dengan cara yang affordable, estetik, dan autentik.',f1t:'Affordable Healing Trip',f1d:'Harga terjangkau tanpa mengorbankan kenyamanan dan kualitas pengalaman perjalanan Anda.',f2t:'Konten Aesthetic',f2d:'Setiap destinasi dipilih dengan cermat untuk menciptakan momen foto yang memukau.',f3t:'Pengalaman Lokal Autentik',f3d:'Dipandu oleh warga lokal yang berpengalaman untuk menemukan sisi terbaik Lombok.',
+    'pkg-tag':'Paket Wisata','pkg-h':'Pilih Paket\nPerjalanan Anda','pkg-p':'Dari fullday trip hingga pengalaman multi-hari, kami menyiapkan paket yang sesuai dengan waktu dan budget Anda.',pbest:'TERPOPULER',p1n:'Paket Fullday',p1d:'1 Hari Penuh • Pagi – Malam',p1pf:'Mulai dari',p1f1:'Guide lokal berpengalaman',p1f2:'Transport antar jemput',p1f3:'1x makan siang',p1f4:'Dokumentasi foto',p1f5:'E-ticket / voucher otomatis',p1cta:'Book Sekarang',p2n:'Paket 3D2N',p2d:'3 Hari 2 Malam • Lombok Explore',p2pf:'Mulai dari',p2f1:'2 malam akomodasi',p2f2:'Guide lokal berpengalaman',p2f3:'Transport & antar jemput',p2f4:'6x makan (3 pagi, 3 siang)',p2f5:'Itinerary lengkap & fleksibel',p2f6:'E-ticket & dokumentasi',p2cta:'Book Sekarang',p3n:'Paket 4D3N',p3d:'4 Hari 3 Malam • Ultimate Lombok',p3pf:'Mulai dari',p3f1:'3 malam akomodasi premium',p3f2:'Guide lokal & koordinator trip',p3f3:'Transport full coverage',p3f4:'9x makan + 1x dinner spesial',p3f5:'Aktivitas lengkap & eksklusif',p3f6:'E-ticket, dokumentasi & suvenir',p3cta:'Book Sekarang',
+    'type-tag':'Jenis Perjalanan','type-h':'Apa yang Ingin\nAnda Jelajahi?','type-p':'Kami menawarkan berbagai jenis trip yang bisa disesuaikan dengan minat dan gaya perjalanan Anda.',t1n:'Open Trip',t1d:'Bergabung dengan peserta lain dalam satu group trip yang seru.',t2n:'Private Trip',t2d:'Nikmati perjalanan eksklusif hanya bersama kelompok Anda.',t3n:'Trekking & Hiking',t3d:'Jelajahi keindahan alam Lombok melalui jalur trekking menantang.',t4n:'Island Hopping',t4d:'Hop between Lombok\'s stunning islands — Gili dan pantai tersembunyi.',t5n:'City Tour',t5d:'Eksplorasi keindahan kota Mataram dan destinasi ikonik di dalam kota.',t6n:'Tour Budaya & Camping',t6d:'Selami kekayaan budaya Sasak Lombok dan camping di alam terbuka.',
+    'gal-tag':'Galeri','gal-h':'Keindahan Lombok\nMenunggu Anda','gal-p':'Setiap sudut Lombok menyimpan keajaiban. Berikut sekilas momen perjalanan bersama LaloeTrip.',
+    'testi-tag':'Testimoni','testi-h':'Kata Mereka yang\nSudah Merasakan','testi-p':'Testimoni hanya dari customer terverifikasi yang telah menyelesaikan trip bersama LaloeTrip.',ts1t:'"Trip Island Hopping bareng LaloeTrip beneran unforgettable!"',ts2t:'"Harganya sangat terjangkau tapi kualitasnya premium banget."',ts3t:'"Pertama kali solo trip dan langsung pilih LaloeTrip — keputusan terbaik!"',
+    'blog-tag':'Tips & Artikel','blog-h':'Panduan Wisata\nLombok Terlengkap',b1t:'10 Destinasi Terbaik di Lombok yang Wajib Dikunjungi 2026',b1r:'Baca Selengkapnya →',b2t:'Tips Packing Efisien untuk Liburan ke Lombok ala Traveler Pro',b2r:'Baca Selengkapnya →',b3t:'Wajib Coba! 7 Kuliner Khas Lombok yang Bikin Ketagihan',b3r:'Baca Selengkapnya →',
+    'cta-h':'Siap Mulai Petualangan\nLombok Anda?','cta-p':'Hubungi kami sekarang dan dapatkan rekomendasi paket trip terbaik sesuai kebutuhan dan budget Anda.','cta-btn':'Chat WhatsApp Sekarang',
+    'con-tag':'Kontak Kami','con-h':'Temukan & Hubungi\nLaloeTrip'
+  },
+  en:{
+    badge:'✦ Explore Lombok',h1:'Experience the Magic\nof Lombok With Us',hsub:'Affordable healing trips with authentic local experiences, aesthetic content, and memories that last a lifetime.',btn1:'View Trip Packages',btn2:'About LaloeTrip',
+    'about-tag':'About Us','about-h':'Unforgettable\nLocal Experiences','about-p':'LaloeTrip is here to fulfill the needs of travelers who want to explore Lombok\'s beauty affordably, aesthetically, and authentically.',f1t:'Affordable Healing Trip',f1d:'Budget-friendly prices without compromising comfort and quality of your travel experience.',f2t:'Aesthetic Content',f2d:'Every destination is carefully chosen to create stunning photo moments.',f3t:'Authentic Local Experience',f3d:'Guided by experienced locals to discover Lombok\'s best hidden gems.',
+    'pkg-tag':'Trip Packages','pkg-h':'Choose Your\nTravel Package','pkg-p':'From fullday trips to multi-day experiences, we have packages tailored to your time and budget.',pbest:'MOST POPULAR',p1n:'Fullday Package',p1d:'1 Full Day • Morning to Night',p1pf:'Starting from',p1f1:'Experienced local guide',p1f2:'Round-trip transport',p1f3:'1x lunch included',p1f4:'Photo documentation',p1f5:'Auto e-ticket / voucher',p1cta:'Book Now',p2n:'3D2N Package',p2d:'3 Days 2 Nights • Lombok Explore',p2pf:'Starting from',p2f1:'2 nights accommodation',p2f2:'Experienced local guide',p2f3:'Transport & transfers',p2f4:'6x meals (3 breakfast, 3 lunch)',p2f5:'Complete & flexible itinerary',p2f6:'E-ticket & documentation',p2cta:'Book Now',p3n:'4D3N Package',p3d:'4 Days 3 Nights • Ultimate Lombok',p3pf:'Starting from',p3f1:'3 nights premium accommodation',p3f2:'Local guide & trip coordinator',p3f3:'Full transport coverage',p3f4:'9x meals + 1x special dinner',p3f5:'Complete & exclusive activities',p3f6:'E-ticket, docs & souvenir',p3cta:'Book Now',
+    'type-tag':'Trip Types','type-h':'What Do You\nWant to Explore?','type-p':'We offer various types of trips that can be tailored to your interests and travel style.',t1n:'Open Trip',t1d:'Join other participants in a fun group trip. Great for solo travelers wanting to make new friends.',t2n:'Private Trip',t2d:'Enjoy an exclusive trip with just your group. Itinerary can be fully customized to your wishes.',t3n:'Trekking & Hiking',t3d:'Explore Lombok\'s natural beauty through challenging trekking routes with breathtaking views.',t4n:'Island Hopping',t4d:'Hop between Lombok\'s stunning islands — Gili islands and hidden beaches await.',t5n:'City Tour',t5d:'Explore Mataram city, local cuisine, traditional markets, and iconic landmarks.',t6n:'Cultural Tour & Camping',t6d:'Dive into Sasak culture and experience camping adventures in stunning open nature.',
+    'gal-tag':'Gallery','gal-h':'Lombok\'s Beauty\nAwaits You','gal-p':'Every corner of Lombok holds wonders. Here is a glimpse of journeys with LaloeTrip.',
+    'testi-tag':'Testimonials','testi-h':'Words from Those\nWho\'ve Experienced It','testi-p':'Testimonials only from verified customers who have completed trips with LaloeTrip.',ts1t:'"The Island Hopping trip with LaloeTrip was truly unforgettable!"',ts2t:'"The price is very affordable but the quality is premium."',ts3t:'"First solo trip and I chose LaloeTrip — best decision ever!"',
+    'blog-tag':'Tips & Articles','blog-h':'The Complete Lombok\nTravel Guide',b1t:'10 Best Destinations in Lombok You Must Visit in 2026',b1r:'Read More →',b2t:'Efficient Packing Tips for Your Lombok Trip Like a Pro Traveler',b2r:'Read More →',b3t:'Must Try! 7 Lombok Local Cuisines That Are Absolutely Addictive',b3r:'Read More →',
+    'cta-h':'Ready to Start Your\nLombok Adventure?','cta-p':'Contact us now and get the best trip package recommendations tailored to your needs and budget.','cta-btn':'Chat on WhatsApp Now',
+    'con-tag':'Contact Us','con-h':'Find & Contact\nLaloeTrip'
+  }
+}
+
+let currentLang='id'
+function setLang(lang){
+  currentLang=lang
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===lang.toUpperCase()))
+  const t=translations[lang]
+  Object.keys(t).forEach(k=>{
+    document.querySelectorAll(`[data-id="${k}"]`).forEach(el=>{
+      el.innerHTML=t[k].replace(/\n/g,'<br/>')
+    })
+  })
+}
+</script>
+
+</body>
+</html>
